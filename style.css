@@ -1,0 +1,321 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #222;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px 24px;
+}
+
+.header {
+  margin-bottom: 16px;
+}
+
+.header h1 {
+  margin: 0 0 8px;
+}
+
+.header p {
+  margin: 0;
+  color: #666;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e5e9f2;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid #cdd6e5;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  margin-top: 12px;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  background: #e6ebf5;
+}
+
+button:hover {
+  filter: brightness(0.97);
+}
+
+button.primary {
+  background: #2962ff;
+  color: #fff;
+}
+
+button.danger {
+  background: #d32f2f;
+  color: #fff;
+}
+
+.muted {
+  margin-top: 8px;
+  color: #666;
+}
+
+.inline-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.template-controls {
+  display: grid;
+  gap: 8px;
+}
+
+.template-controls-top {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.template-controls-top select {
+  flex: 1;
+}
+
+.template-controls-bottom {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.template-controls-bottom button {
+  flex: 1;
+  min-width: 180px;
+}
+
+.chip-wrap {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  border: 1px solid #d7def0;
+  background: #f8faff;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.input-table input {
+  margin: 0;
+}
+
+.row-actions {
+  width: 76px;
+}
+
+.remove-row-btn {
+  margin-top: 0;
+  padding: 8px 10px;
+  background: #ffe8e8;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th,
+td {
+  border-bottom: 1px solid #ecf0f6;
+  text-align: left;
+  padding: 10px 8px;
+  vertical-align: top;
+}
+
+th {
+  background: #f8faff;
+  font-size: 14px;
+}
+
+td textarea {
+  min-height: 72px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.history-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.history-section-head h2 {
+  margin: 0;
+}
+
+.history-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.history-search-wrap label {
+  margin: 0;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.history-search-input {
+  width: min(200px, 42vw);
+  max-width: 220px;
+  margin-top: 0;
+}
+
+.log-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.log-list li {
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.status-success {
+  color: #1f7a1f;
+  font-weight: 600;
+}
+
+.status-fail {
+  color: #bf1f1f;
+  font-weight: 600;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #fff;
+  width: min(920px, 96vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+#infoModal .modal-content {
+  width: auto;
+  max-width: 420px;
+}
+
+.preview-list {
+  margin-top: 10px;
+  border: 1px solid #ecf0f6;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.preview-item {
+  border-bottom: 1px solid #ecf0f6;
+  padding: 8px;
+  font-size: 14px;
+}
+
+.preview-item:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inline-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .template-controls-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .history-section-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .history-search-wrap {
+    justify-content: flex-end;
+  }
+
+  .history-search-input {
+    width: 100%;
+    max-width: none;
+  }
+}

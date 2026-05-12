@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>문자발송 템플릿 앱</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>문자발송 템플릿 앱</h1>
+      <p>템플릿을 만들고, 수신자별 내용을 수정해 일괄 발송하세요.</p>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>1) 템플릿 작성</h2>
+        <label for="templateTitle">템플릿 이름</label>
+        <input id="templateTitle" type="text" placeholder="예: 할인 안내" />
+
+        <label for="templateBody">템플릿 내용</label>
+        <textarea id="templateBody" rows="6" placeholder="예: 안녕하세요 {{이름}}님, 이벤트 소식을 안내드립니다."></textarea>
+
+        <button id="saveTemplateBtn" type="button">템플릿 저장</button>
+        <p id="templateLengthInfo" class="muted">길이: 0byte | 타입: SMS</p>
+
+        <div id="recentTemplates" class="chip-wrap"></div>
+
+        <label for="templateList">저장된 템플릿</label>
+        <div class="template-controls">
+          <div class="template-controls-top">
+            <select id="templateList">
+            <option value="">템플릿을 선택하세요</option>
+            </select>
+            <button id="favoriteTemplateBtn" type="button">☆ 즐겨찾기</button>
+          </div>
+          <div class="template-controls-bottom">
+            <button id="updateTemplateBtn" type="button">선택 템플릿 수정 저장</button>
+            <button id="deleteTemplateBtn" type="button" class="danger">선택 템플릿 삭제</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2) 수신자 일괄 등록</h2>
+        <p class="muted">한 줄(한 칸)에 한 명씩 이름과 전화번호를 입력하세요.</p>
+        <label for="excelPasteInput">엑셀 붙여넣기 (이름[TAB]소속[TAB]전화번호)</label>
+        <textarea id="excelPasteInput" rows="4" placeholder="홍길동&#9;영업팀&#9;01012345678"></textarea>
+        <button id="parseExcelBtn" type="button">엑셀 붙여넣기 파싱</button>
+        <div class="table-wrap">
+          <table class="input-table">
+            <thead>
+              <tr>
+                <th>이름</th>
+                <th>소속</th>
+                <th>전화번호</th>
+                <th>관리</th>
+              </tr>
+            </thead>
+            <tbody id="recipientInputBody"></tbody>
+          </table>
+        </div>
+        <button id="addRecipientRowBtn" type="button">입력 행 추가</button>
+        <button id="loadRecipientsBtn" type="button">수신자 불러오기</button>
+        <p id="recipientCount" class="muted">현재 수신자: 0명</p>
+      </section>
+
+      <section class="card full-width">
+        <h2>3) 내용 수정 및 일괄 발송</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>이름</th>
+                <th>소속</th>
+                <th>전화번호</th>
+                <th>발송 내용 (수정 가능)</th>
+                <th>길이/타입</th>
+                <th>상태</th>
+              </tr>
+            </thead>
+            <tbody id="recipientTableBody"></tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button id="sendAllBtn" type="button" class="primary">일괄 발송</button>
+        </div>
+      </section>
+
+      <section class="card full-width">
+        <div class="history-section-head">
+          <h2>발송 내역</h2>
+          <div class="history-search-wrap">
+            <label for="sendHistorySearch">검색</label>
+            <input
+              id="sendHistorySearch"
+              class="history-search-input"
+              type="search"
+              autocomplete="off"
+              placeholder="이름·번호·제목·내용"
+            />
+          </div>
+        </div>
+        <p id="sendHistorySearchHint" class="muted"></p>
+        <div class="actions">
+          <button id="clearSendHistoryBtn" type="button">발송 내역 지우기</button>
+        </div>
+        <ul id="sendHistoryList" class="log-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <div id="previewModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>발송 전 최종 확인</h3>
+      <p id="previewSummary" class="muted"></p>
+      <div id="previewList" class="preview-list"></div>
+      <div class="actions">
+        <button id="cancelPreviewBtn" type="button">취소</button>
+        <button id="confirmSendBtn" type="button" class="primary">최종 확인 후 발송</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="infoModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="infoModalTitle">안내</h3>
+      <p id="infoModalMessage" class="muted"></p>
+      <div class="actions">
+        <button id="closeInfoModalBtn" type="button" class="primary">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
